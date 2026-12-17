@@ -1,5 +1,7 @@
 # CortexLoco
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25328675.svg)](https://doi.org/10.5281/zenodo.25328675)
+
 Analysis code accompanying the manuscript *Cortical circuits provide step-by-step, task-dependent, anticipation of locomotion* (submitted). It analyses the activity of layer-5 neurons, including optotagged corticospinal neurons, recorded with silicon probes in mice walking on a runway and on a horizontal ladder, against motion-capture behaviour. The pipeline covers event-locked PSTHs, step-cycle phase locking (DTW), lag-scan PLS and event-kernel models, optotagging, and the statistics and figures of the manuscript.
 
 This repository holds code, tests and configuration only. The data are deposited separately (see [Data](#data)).
@@ -25,7 +27,7 @@ Start with [docs/README.md](docs/README.md) for the analyses and their entry poi
 
 ## Data
 
-The data package is deposited under CC BY 4.0 at *[repository and DOI to be added]*. Download it and keep its layout:
+The data package is deposited under CC BY 4.0 on Zenodo, DOI [10.5281/zenodo.25328675](https://doi.org/10.5281/zenodo.25328675). Download it and keep its layout:
 
 | Folder of the package | Content |
 |---|---|
@@ -71,6 +73,6 @@ The author of each file is given in its header (`Author:`).
 
 ## Licence and citation
 
-The code is released under the [MIT licence](LICENSE); the data under CC BY 4.0. If you use this code or data, please cite the manuscript *[reference to be added]* and the data deposit *[DOI to be added]*.
+The code is released under the [MIT licence](LICENSE); the data under CC BY 4.0. If you use this code or data, please cite the manuscript *[reference to be added]* and the data deposit (DOI [10.5281/zenodo.25328675](https://doi.org/10.5281/zenodo.25328675)).
 
 Correspondence: Matilde Cordero-Erausquin.
