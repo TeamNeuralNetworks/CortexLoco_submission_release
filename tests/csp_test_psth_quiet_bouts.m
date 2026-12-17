@@ -1,0 +1,53 @@
+%% CSP_TEST_PSTH_QUIET_BOUTS Synthetic selection and timing checks.
+%
+% Author: Charlotte Bichara
+
+function report = csp_test_psth_quiet_bouts()
+    [ds, results, params] = local_case();
+    quiet = csp_psth_quiet_bouts(ds, results, true, params);
+
+    checks = {
+        'finds the quiet interval before the first event', quiet.n_quiet_before == 1
+        'finds the quiet interval after the last event', quiet.n_quiet_after == 1
+        'selects the positive significant pre-zero unit', ...
+            isequal(quiet.onset.cluster_ids, 7)
+        'stores the expected pre-event latency', ...
+            quiet.onset.expected_lag_ms == -100
+        'aligns raw spikes to the first event', ...
+            all(abs(quiet.onset.spikes_relative_s{1} - [-0.15; -0.05; 0.05]) < 1e-10)
+        };
+
+    passed = cell2mat(checks(:, 2));
+    report = table(checks(:, 1), passed, 'VariableNames', {'check', 'passed'});
+    fprintf('\n=== csp_test_psth_quiet_bouts ===\n'); disp(report);
+    if ~all(passed)
+        error('csp_test_psth_quiet_bouts:failed', '%d/%d checks failed.', ...
+            nnz(~passed), numel(passed));
+    end
+end
+
+%% LOCAL_CASE A synthetic dataset with one pre-event quiet bout and one anticipatory unit.
+function [ds, results, params] = local_case()
+    dt = 0.01; n = 500;
+    bodyX = zeros(n, 1);
+    bodyX(121:250) = (1:130)';
+    bodyX(251:end) = bodyX(250);
+
+    ds = struct('dataset_id', 'synthetic_quiet', 'bin_size', dt, ...
+        'time', (0:n-1)' * dt, ...
+        'signal_names', {{'back1_x','back1_y','back1_z','right_foot_x','left_foot_x'}}, ...
+        'signal_matrix', [bodyX, zeros(n, 2), bodyX, bodyX], ...
+        'event_names', {{'R swing'}}, 'event_matrix', zeros(n, 1), ...
+        'segment_map', struct('trial', 1, 'row_start', 1, 'row_stop', n), ...
+        'cluster_ids', 7, 'spiketimes', {{[1.35; 1.45; 1.55]}});
+    ds.event_matrix([151, 230]) = 1;
+
+    results = struct('cluster_ids', 7, 'events', {{'R swing'}}, ...
+        'time_ms', [-200, -100, 0, 100], ...
+        'psth_null_z', reshape([0, 4, 1, 0], 1, 1, 4), ...
+        'significant', true, ...
+        'null', struct('computed', true, 'alpha', 0.05, ...
+            'p_value_fwer', 0.01));
+    params = csp_params_psth_bouts('quiet_min_s', 1.0, ...
+        'quiet_max_event_gap_s', 0.5, 'quiet_speed_threshold', 50);
+end

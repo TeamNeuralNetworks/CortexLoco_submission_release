@@ -1,0 +1,28 @@
+*.mat
+/Obsolete tables
+/data
+/external
+*.asv
+*.pdf
+*.log
+*.fig
+*.txt
+*.tmp
+*.bat
+*.cmd
+*.ps1
+*.json
+*.csv
+*.png
+
+# Figures embedded in the documentation are part of it and must be tracked.
+# Regenerate them from csp_demo_synthetic_encoding and csp_run_event_kernel.
+!docs/images/*.png
+!docs/assets/readme/**/*.png
+!docs/assets/usage/**/*.png
+
+# Disposable figure output (regenerate with paper_figures/csp_make_all_figures)
+/figures
+
+# Licence of the third-party code vendored in legacy_code/functions must be tracked.
+!legacy_code/functions/license.txt
